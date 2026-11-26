@@ -570,7 +570,6 @@ def patch():
                 access_token = create_access_token(
                     identity={"email": email_f1}, expires_delta=timedelta(seconds=1800)
                 )
-                print(access_token)
                 resp = make_response({"ok": True})
                 resp.set_cookie("access_token", access_token)
                 return resp
@@ -686,12 +685,12 @@ def page_keyword():
                 }
                 datalist.append(data)
 
-            cursor.execute("select count(*) from `site`;")
-            total = cursor.fetchone()[0]
-
+            cursor.execute("SELECT * FROM site ORDER BY id DESC LIMIT 1;")
+            lastid = cursor.fetchone()[0]
+            
             if (
-                _12site == [] or _12site[-1][0] == total
-            ):  # 若12景點為空 或是最後景點的id為total，表示已無下一頁
+                _12site == [] or _12site[-1][0] == lastid
+            ):  # 若12景點為空 或是最後景點的id為lastid，表示已無下一頁
                 nextpage = None
             else:
                 nextpage = page + 1
