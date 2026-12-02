@@ -57,5 +57,7 @@ def base():
     return render_template("base.html")
 
 
-app.run(host="0.0.0.0", port=3000)
-pool._remove_connections()
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=3000)
+    #_remove_connections is useless code, OS will close socket automatically after app ends.
+    pool._remove_connections()  
