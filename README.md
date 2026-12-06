@@ -7,7 +7,7 @@ I'd like to display my full-stack skills which I learned from a bootcamp of soft
 * ###### HTML, CSS, JavaScript  
 I developed the web without using any templates on the internet. I did it from the scratch on my own.
 * ###### Ajax  
-Use async、await to fetch api and get data from server
+Use async, await to fetch api and get data from server
 * ###### Jinja  
 Simplify HTML templates with Jinja
 * ###### RWD  
@@ -23,6 +23,8 @@ Separate different functions in each part. Models are wraped in models.db.py, vi
 Produce a limited token when an user login, which is a credential for server to identify the user 
 * ###### Nginx
 Utilize a reverse proxy to conceal IP address of the web with a domain name
+* ###### Gunicorn
+Activating the server through Gunicorn in production mode
 * ###### Domain Name
 Create a domain name with subdomain, taipeitrip.meetgather.site, on GoDaddy and connecting it with IP address of _Taipeitrip_
 * ###### SSL certificate
@@ -57,10 +59,13 @@ git --version
 git clone https://github.com/alemapnil/taipei-day-trip-website.git
 ```
 * The project needs to be run with .env file, so operator should ask authour for .env and put .env in the folder of _taipei-day-trip-website_
-* Install the relevant packages which are shown on the top of _app.py_ and _second.py_ with _pip_ 
-* Run the application in the background with nohup, and you can visit the web through _http://elasticIP:3000/_
+* Install the relevant packages
+```
+pip install -r requirement.txt
+```
+* Run the application in the background with nohup
 ```bash
-nohup python3 app.py &
+nohup gunicorn app:app --bind 0.0.0.0:3000 &
 ```
 ### Domain name registrar
 * Connect domain name and subdomain with elastic IP in A record
@@ -97,7 +102,7 @@ server {
         listen 80;
         server_name taipeitrip.meetgather.site;
         location / {
-        proxy_pass      http://elastic IP:3000/;
+        proxy_pass      http://127.0.0.1:3000/;
         proxy_redirect  off;
 
         proxy_set_header   Host                 $host;
